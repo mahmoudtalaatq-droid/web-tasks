@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Username</title>
+    <link rel="stylesheet" href="lab5.css">
+</head>
+<body>
+    <div class="form-container">
+        <h1>Create Username</h1>
+        <form id="signup-form" novalidate>
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" minlength="5" placeholder=" " autocomplete="off">
+            <div id="feedback-message"></div>
+            <button type="submit" id="submit-btn" disabled>Submit</button>
+        </form>
+    </div>
+
+    <script>
+        const usernameInput = document.getElementById("username");
+        const feedbackDiv = document.getElementById("feedback-message");
+        const submitBtn = document.getElementById("submit-btn");
+        const form = document.getElementById("signup-form");
+
+        usernameInput.addEventListener("keyup", function () {
+            const value = usernameInput.value;
+            const alphanumericRegex = /^[a-zA-Z0-9]+$/;
+
+            feedbackDiv.classList.remove("text-red-500", "text-green-500");
+
+            if (value.length < 5) {
+                feedbackDiv.textContent = "Username must be at least 5 characters.";
+                feedbackDiv.classList.add("text-red-500");
+                submitBtn.disabled = true;
+            } else if (!alphanumericRegex.test(value)) {
+                feedbackDiv.textContent = "Username can only contain letters and numbers.";
+                feedbackDiv.classList.add("text-red-500");
+                submitBtn.disabled = true;
+            } else {
+                feedbackDiv.textContent = "Username is valid!";
+                feedbackDiv.classList.add("text-green-500");
+                submitBtn.disabled = false;
+            }
+        });
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            alert("Form submitted with username: " + usernameInput.value);
+        });
+    </script>
+</body>
+</html>

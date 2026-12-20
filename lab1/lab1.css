@@ -1,0 +1,74 @@
+*{
+    box-sizing: border-box;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+body{
+    padding: 20px;
+     background-color: cyan;
+     display: flexbox;
+   
+}
+.news{
+    padding: 20px ;
+
+
+}
+h1{
+   text-align: center;
+   color: blue;
+
+}
+.line  {
+    border: none;
+    background-color: white;
+    height: 3px;
+    width: 100%;
+    color: white;
+    margin-top: 20px ;
+
+}
+.mi{
+margin-top: 0px;
+}
+.ti{
+    text-align: center;
+    margin-top: 0px;
+
+}
+.m{   padding-top: 0px;
+}
+.rate{font-style: initial ;}
+.address{
+
+    margin: 0 0 0;
+   padding: 0px;
+}
+.silver{
+    color: silver;
+    font-weight: bold;
+}
+.fuchsia{
+    color: fuchsia;
+    font-weight: bold;
+}.brightorange{
+    color: orange;
+    font-weight: bold;
+}
+.information{
+    text-decoration: underline;
+    font-weight: bold;
+}
+.rates{
+    margin: 0 0 0;
+   padding: 0px;
+
+}
+.rate{
+    text-decoration: underline;
+    font-weight: bold;
+    
+}
+.colors{
+    margin-top: 10px;
+   padding: 10px;
+}

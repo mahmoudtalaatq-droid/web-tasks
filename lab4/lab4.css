@@ -1,0 +1,46 @@
+ #compass-board {
+            display: table;
+            margin: 20px 0;
+        }
+
+        #compass-board > div {
+            display: table-row;
+        }
+
+        #compass-board > div > div {
+            display: table-cell;
+            width: 55px;
+            height: 55px;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 24px;
+            font-weight: bold;
+            color: #c00000;
+            font-family: "Times New Roman", serif;
+        }
+
+        button.arrow-btn {
+            width: 34px;
+            height: 34px;
+            font-size: 16px;
+            cursor: pointer;
+            color: #1d4ed8;
+        }
+
+        .diagonal {
+            transform: rotate(-45deg);
+        }
+
+        input[type="text"] {
+            width: 1.4em;
+            text-align: center;
+            padding: 1px;
+        }
+
+        noscript p {
+            color: red;
+            font-weight: bold;
+            border: 1px solid red;
+            padding: 8px;
+            background-color: #ffe6e6;
+        }

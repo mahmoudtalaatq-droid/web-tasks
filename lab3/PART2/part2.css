@@ -1,0 +1,85 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f1f5f9;
+}
+
+nav {
+  background-color: #4f46e5;
+  color: white;
+  padding: 0.8rem 1.5rem;
+}
+
+/* الصف اللي فيه اللوجو والهامبرجر */
+.nav-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+#hamburger-menu {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+/* Mobile: اللينكات مخفية ولما تظهر تبقى عمود */
+#nav-links {
+  display: none;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#nav-links.open {
+  display: flex;
+}
+
+#nav-links li a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  font-size: 0.8rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.content {
+  padding: 1.5rem;
+}
+
+.content h2 {
+  font-size: 1.2rem;
+}
+
+.content p {
+  font-size: 0.8rem;
+}
+
+/* Desktop: 768px وأكتر */
+@media (min-width: 768px) {
+  #hamburger-menu {
+    display: none;
+  }
+
+  /* اللينكات ظاهرة دايمًا في صف */
+  #nav-links {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+  #nav-links li a {
+    border-top: none;
+    padding: 0;
+  }
+}

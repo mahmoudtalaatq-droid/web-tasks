@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Compass Game</title>
+    <link rel="stylesheet" href="lab4.css">
+  
+</head>
+<body>
+    <h1>Compass Game</h1>
+
+    <noscript>
+        <p>Warning: JavaScript is disabled in your browser. Please enable JavaScript to play the Compass Game.</p>
+    </noscript>
+
+    <p>The direction letters on the "compass" are scrambled. Press the arrows to properly position the direction letters.</p>
+
+    <div id="compass-board">
+        <div>
+            <div><button type="button" id="btn-top-left" class="arrow-btn diagonal" onclick="swapTopLeft()">&#8596;</button></div>
+            <div id="pos-top">S</div>
+            <div></div>
+        </div>
+        <div>
+            <div id="pos-left">E</div>
+            <div><button type="button" id="btn-center" class="arrow-btn" onclick="swapLeftRight()">&#8596;</button></div>
+            <div id="pos-right">W</div>
+        </div>
+        <div>
+            <div></div>
+            <div id="pos-bottom">N</div>
+            <div><button type="button" id="btn-bottom-right" class="arrow-btn diagonal" onclick="swapBottomRight()">&#8596;</button></div>
+        </div>
+    </div>
+
+    <p>To restart the game, press <em>Restart</em>, enter N, S, E, and W in any order in the boxes below, and then press <em>Update</em>.</p>
+
+    <p>
+        <button type="button" id="restart-btn" onclick="restartGame()">Restart</button>
+    </p>
+
+    <p>
+        Top: <input type="text" id="input-top" maxlength="1" disabled>
+        Left: <input type="text" id="input-left" maxlength="1" disabled>
+        Right: <input type="text" id="input-right" maxlength="1" disabled>
+        Bottom: <input type="text" id="input-bottom" maxlength="1" disabled>
+    </p>
+
+    <p>
+        <button type="button" id="update-btn" onclick="updateGame()" disabled>Update</button>
+    </p>
+
+    <script>
+        const posTop = document.getElementById("pos-top");
+        const posLeft = document.getElementById("pos-left");
+        const posRight = document.getElementById("pos-right");
+        const posBottom = document.getElementById("pos-bottom");
+
+        const inputTop = document.getElementById("input-top");
+        const inputLeft = document.getElementById("input-left");
+        const inputRight = document.getElementById("input-right");
+        const inputBottom = document.getElementById("input-bottom");
+        const updateBtn = document.getElementById("update-btn");
+
+        function swapTopLeft() {
+            const temp = posTop.textContent;
+            posTop.textContent = posLeft.textContent;
+            posLeft.textContent = temp;
+        }
+
+        function swapLeftRight() {
+            const temp = posLeft.textContent;
+            posLeft.textContent = posRight.textContent;
+            posRight.textContent = temp;
+        }
+
+        function swapBottomRight() {
+            const temp = posBottom.textContent;
+            posBottom.textContent = posRight.textContent;
+            posRight.textContent = temp;
+        }
+
+        function restartGame() {
+            posTop.textContent = "";
+            posLeft.textContent = "";
+            posRight.textContent = "";
+            posBottom.textContent = "";
+
+            inputTop.disabled = false;
+            inputLeft.disabled = false;
+            inputRight.disabled = false;
+            inputBottom.disabled = false;
+            updateBtn.disabled = false;
+        }
+
+        function updateGame() {
+            posTop.textContent = inputTop.value.toUpperCase();
+            posLeft.textContent = inputLeft.value.toUpperCase();
+            posRight.textContent = inputRight.value.toUpperCase();
+            posBottom.textContent = inputBottom.value.toUpperCase();
+
+            inputTop.disabled = true;
+            inputLeft.disabled = true;
+            inputRight.disabled = true;
+            inputBottom.disabled = true;
+            updateBtn.disabled = true;
+        }
+    </script>
+</body>
+</html>
